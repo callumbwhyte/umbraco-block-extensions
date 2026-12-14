@@ -6,8 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and this 
 
 ## [Unreleased]
 ### Added
-* Support for Umbraco v17
-* "Picker" Block view for the new backoffice, written as a plain ES module (no build step)
+* Support for Umbraco v15.3+
+* "Picker" Block view for the new backoffice, written as a plain ES module Lit element (no build step)
+
+### Removed
+* Support for Umbraco v10-v13
+* AngularJS "Picker" Block view
 
 ## [1.0.0] - 2026-01-12
 ### Added
