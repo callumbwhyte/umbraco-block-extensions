@@ -6,7 +6,7 @@
 
 ## Getting started
 
-This package is supported on Umbraco v10-v13
+This package is supported on Umbraco v15.3+
 
 ### Installation
 
@@ -32,11 +32,34 @@ The `Html.RenderElement()` and `Html.RenderElements()` helpers make it easy to r
 
 ### Picker Blocks
 
-The custom "Picker" Block preview view located at `~/App_Plugins/Blocks/backoffice/pickerBlock.html` can be used to render a Multi Node Tree Picker property as if it were a Block. This allows to mix-and-match inline Blocks with external picked content within a single interface.
+The custom "Picker" Block view can be used to render a Multi Node Tree Picker or single Multi URL Picker property as if it were a Block. This allows to mix-and-match inline Blocks with external picked content or links within a single interface.
 
-Create an [Element Type](https://docs.umbraco.com/umbraco-cms/fundamentals/data/defining-content/default-document-types) with a single Multi Node Tree Picker property. Assign it to a Block List or Block Grid editor and select the `pickerBlock` view.
+Create an [Element Type](https://docs.umbraco.com/umbraco-cms/fundamentals/data/defining-content/default-document-types) with a single Multi Node Tree Picker or Multi URL Picker property and assign it to a Block List or Block Grid editor.
 
-Clicking a picker block will prevent the default Block editor UI from loading and will open picker in a dialog.
+Custom Block views are registered as extensions rather than selected in the Block configuration. Register the "Picker" Block view for your Element Types in an `umbraco-package.json` file within your site's `App_Plugins` folder:
+
+```json
+{
+  "name": "My Site",
+  "extensions": [
+    {
+      "type": "blockEditorCustomView",
+      "alias": "MySite.BlockView.Picker",
+      "name": "Picker Block View",
+      "elementName": "our-umbraco-picker-block",
+      "forContentTypeAlias": ["contentPicker"]
+    }
+  ]
+}
+```
+
+The view uses the first Multi Node Tree Picker property on the Element Type, respecting its start node and allowed types. A maximum of 1 opens a single item picker. Dynamic roots are supported, though on v15 they can only be resolved once the document has been saved. Content, Media and Member pickers are all supported.
+
+Multi URL Picker properties are used when their maximum is set to 1, opening the link picker with the property's overlay size, anchor and culture specific link configuration. The link is displayed by its title, with the URL underneath.
+
+Picked items are displayed in place of the Block, and clicking the Block opens the picker rather than the Block editor. When a new Block is created the picker opens automatically, and if it's closed with nothing picked the Block is removed.
+
+Enable "Hide content editor" on the Block to remove the edit action, so the picker is the only way to change the Block.
 
 ## Contribution guidelines
 

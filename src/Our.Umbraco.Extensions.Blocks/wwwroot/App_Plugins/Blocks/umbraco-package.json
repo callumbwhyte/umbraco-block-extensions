@@ -1,0 +1,14 @@
+{
+  "id": "Our.Umbraco.Extensions.Blocks",
+  "name": "Umbraco Block Extensions",
+  "version": "1.0.0",
+  "allowTelemetry": true,
+  "extensions": [
+    {
+      "type": "backofficeEntryPoint",
+      "alias": "Our.Umbraco.Blocks.EntryPoint",
+      "name": "Umbraco Block Extensions Entry Point",
+      "js": "/App_Plugins/Blocks/picker-block.element.js"
+    }
+  ]
+}
